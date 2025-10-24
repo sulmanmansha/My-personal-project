@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatuhi Wala Village</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Tenor+Sans&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: "Tenor Sans";
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 1em 0;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+        }
+
+        nav ul li {
+            margin: 0 1em;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 1em;
+        }
+
+        aside {
+            background-color: #f4f4f4;
+            padding: 1em;
+            width: 20%;
+            box-sizing: border-box;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100%;
+            transition: transform 0.3s;
+        }
+
+        .hidden {
+            transform: translateX(-100%);
+        }
+
+        aside h2 {
+            color: #4CAF50;
+        }
+
+        aside ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        aside ul li {
+            margin: 0.5em 0;
+            padding: 4px;
+        }
+
+        aside ul li:hover {
+            background-color: #4CAF50;
+        }
+
+        aside ul li a {
+            text-decoration: none;
+            color: #333;
+        }
+
+
+        main {
+            padding: 1em;
+            width: 80%;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            color: #4CAF50;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .gallery-item {
+            margin: 1em;
+            text-align: center;
+        }
+
+        .gallery-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 1em 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 0.5em;
+        }
+
+        .cross {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .burger-icon {
+            width: 28px;
+            height: 25px;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 300px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Fatuhi Wala Village</h1>
+        <nav>
+            <ul>
+                <li><a href="#history">History</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <img id="burgerIcon" class="burger-icon" src="/images/menu burger.png" alt="">
+        <aside id="sidebar" class="hidden">
+            <img id="crossIcon" class="cross" src="/images/cross-icon.svg" alt="">
+            <h2>Contact Information</h2>
+            <p>Phone: 03254536951</p>
+            <p>Address: Village Fatuhi Wala, Near Ganda Singh Wala Border, District Kasur, Punjab, Pakistan</p>
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="#history">History</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </aside>
+
+        <main>
+            <section id="history">
+                <h2>History of Fatuhi Wala (1980)</h2>
+                <p>Fatuhi Wala is a historic village located near the Ganda Singh Wala border in District Kasur, Punjab,
+                    Pakistan. The village has a rich cultural heritage and has seen significant changes over the
+                    decades. In 1980, the village was primarily agricultural, with the majority of the population
+                    engaged in farming and livestock rearing. The community was close-knit, with families supporting
+                    each other in times of need.</p>
+            </section>
+            <section id="gallery">
+                <h2>Gallery</h2>
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="https://cdn-ljnej.nitrocdn.com/RdYLEzZhIhwFDQiVefbgSQTgmpeenSNY/assets/images/optimized/rev-938b680/pakgeography.com/wp-content/uploads/2024/06/GHSS-Ganda-Singh-Wala-1024x768.jpg"
+                            alt="Village School">
+                        <p>School village</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="/images/IMG-20231214-WA0028.jpg" alt="Village Shop">
+                        <p>My image</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://www.shutterstock.com/shutterstock/photos/1832784586/display_1500/stock-photo-cow-eating-fodder-in-a-farmer-s-field-in-rajasthan-animal-husbandry-is-the-main-source-of-income-1832784586.jpg"
+                            alt="Cow">
+                        <p>Cow</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://c7.alamy.com/comp/JWGH90/buffalos-inside-a-farm-kharian-village-pakistan-JWGH90.jpg"
+                            alt="Buffalo">
+                        <p>Buffalo</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="/images/WhatsApp Image 2024-09-16 at 20.41.05_bde8c4d1 - Copy (2).jpg" alt="">
+                        <p>Your Picture</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer id="contact">
+        <p>&copy; 2024 Fatuhi Wala Village. All rights reserved.</p>
+        <p>Follow us on:
+            <a href="#">Facebook</a> |
+            <a href="#">Twitter</a> |
+            <a href="#">Instagram</a>
+        </p>
+    </footer>
+
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const burgerIcon = document.getElementById("burgerIcon");
+        const crossIcon = document.getElementById("crossIcon");
+
+        // Sidebar ko by default hide rakhne ke liye hidden class already lagi hai
+
+        burgerIcon.addEventListener("click", () => {
+            sidebar.classList.remove("hidden");
+        });
+
+        crossIcon.addEventListener("click", () => {
+            sidebar.classList.add("hidden");
+        });
+
+
+    </script>
+
+</body>
+
+</html>

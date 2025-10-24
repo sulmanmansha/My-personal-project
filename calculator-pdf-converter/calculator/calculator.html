@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merit Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sora:wght@100..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Tenor+Sans&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: "Montserrat";
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+        }
+
+        .container {
+            width: 600px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            background:  #215f4a;
+            margin-top: 60px;
+            display: block;
+            margin: auto;
+        }
+
+        h2 {
+            color: #f1e8e8;
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+
+        input {
+            width: 100%;
+            margin: 10px -12px;
+            padding: 12px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0px 0px 8px rgba(0, 123, 255, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: darkkhaki;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        h3 {
+            color: #007bff;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Basic Criteria Merit Calculator</h2>
+
+        <label>Matric Total Marks:</label>
+        <input type="number" id="matricTotal" placeholder="Enter total marks">
+        <label>Matric Marks Obtained:</label>
+        <input type="number" id="matricObtained" placeholder="Enter obtained marks">
+
+        <label>Inter Total Marks:</label>
+        <input type="number" id="interTotal" placeholder="Enter total marks">
+        <label>Inter Marks Obtained:</label>
+        <input type="number" id="interObtained" placeholder="Enter obtained marks">
+
+        <label>Bachelor's Total Marks:</label>
+        <input type="number" id="bachelorTotal" placeholder="Enter total marks">
+        <label>Bachelor's Marks Obtained:</label>
+        <input type="number" id="bachelorObtained" placeholder="Enter obtained marks">
+
+        <button onclick="calculateMerit()">Calculate Overall Merit</button>
+
+        <h3 id="finalResult"></h3>
+    </div>
+
+
+    <script>
+        function calculateMerit() {
+            let matricTotal = Number(document.getElementById("matricTotal").value) || 0;
+            let matricObtained = Number(document.getElementById("matricObtained").value) || 0;
+            let interTotal = Number(document.getElementById("interTotal").value) || 0;
+            let interObtained = Number(document.getElementById("interObtained").value) || 0;
+            let bachelorTotal = Number(document.getElementById("bachelorTotal").value) || 0;
+            let bachelorObtained = Number(document.getElementById("bachelorObtained").value) || 0;
+
+            let totalMarks = matricTotal + interTotal + bachelorTotal;
+            let obtainedMarks = matricObtained + interObtained + bachelorObtained;
+
+            if (totalMarks === 0) {
+                document.getElementById("finalResult").innerText = "Please enter valid marks.";
+                return;
+            }
+
+            let finalPercentage = (obtainedMarks / totalMarks) * 100;
+            document.getElementById("finalResult").innerText = `Overall Merit: ${finalPercentage.toFixed(2)}%`;
+        }
+
+        // Clear inputs when clicking outside the container
+        window.addEventListener("click", function (event) {
+            let container = document.querySelector(".container");
+
+            if (!container.contains(event.target)) {
+                document.querySelectorAll("input").forEach(input => input.value = "");
+                document.getElementById("finalResult").innerText = "";
+            }
+        });
+    </script>
+
+</body>
+
+</html>

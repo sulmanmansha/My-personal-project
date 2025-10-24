@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File & Text to PDF Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sora:wght@100..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Tenor+Sans&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>File & images to PDF Converter</h2>
+
+        <div id="dropArea">Drag & Drop Files Here or Click to Upload</div>
+
+        <input type="file" id="fileUpload" multiple accept="image/*, .txt, .pdf" style="display:none;">
+
+        <textarea id="textInput" placeholder="Enter text to convert to PDF..."></textarea>
+        
+        <button onclick="convertToPDF()">Convert to PDF</button>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        const dropArea = document.getElementById("dropArea");
+        const fileInput = document.getElementById("fileUpload");
+        let files = [];
+    
+        dropArea.addEventListener("click", () => fileInput.click());
+        fileInput.addEventListener("change", (event) => handleFiles(event.target.files));
+        dropArea.addEventListener("dragover", (event) => { event.preventDefault(); dropArea.style.background = "#eaeaea"; });
+        dropArea.addEventListener("dragleave", () => dropArea.style.background = "#f9f9f9");
+        dropArea.addEventListener("drop", (event) => {
+            event.preventDefault();
+            dropArea.style.background = "#f9f9f9";
+            handleFiles(event.dataTransfer.files);
+        });
+    
+        function handleFiles(selectedFiles) {
+            files = [...selectedFiles];
+            alert(`${files.length} file(s) selected.`);
+        }
+    
+        function convertToPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            let text = document.getElementById("textInput").value;
+    
+            if (text.trim()) {
+                doc.text(text, 10, 20);
+            }
+    
+            let loadedImages = 0;
+            files.forEach((file, index) => {
+                let img = new Image();
+                img.src = URL.createObjectURL(file);
+    
+                img.onload = function () {
+                    let width = doc.internal.pageSize.getWidth();
+                    let height = (img.height / img.width) * width;
+                    if (index > 0 || text.trim()) doc.addPage();
+                    doc.addImage(img, "JPEG", 0, 0, width, height);
+                    loadedImages++;
+                    if (loadedImages === files.length) {
+                        doc.save("converted.pdf");
+                    }
+                };
+            });
+    
+            if (!files.length && text.trim()) {
+                doc.save("converted.pdf");
+            }
+        }
+    </script>
+</body>
+
+</html>
